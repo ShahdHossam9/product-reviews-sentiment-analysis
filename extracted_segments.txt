@@ -1,0 +1,65 @@
+Match 0: ﻿ -479425 -264371 0 0 5046345 -247650 0 0 Mansoura University Faculty of Computers and Information Science Department of Computer Science
+Comparative Analysis of Text Representation Techniques for Product Review Sentiment Analysis Using Machine Learning
+تحليل مقارن لأساليب تمثيل النصوص لتحليل مشاعر مراجعات المنتجات باستخدام التعلم الآلي
+M
+Match 9: 5 Thesis Organization PAGEREF _Toc233922929 \h 10
+Chapter 2: Background and Literature Review PAGEREF _Toc233922930 \h 11
+2
+Match 12: 3 Literature Review PAGEREF _Toc233922933 \h 15
+2
+Match 53: 6 Final Summary PAGEREF _Toc233922972 \h 66
+References PAGEREF _Toc233922973 \h 67
+*Deerwester, S
+Match 91:  To achieve this aim, the study is guided by the following objectives:
+To explore and implement multiple text representation techniques, including: Bag of Words (
+BoW
+)
+Term Frequency-Inverse Document Frequency (TF-IDF) Word Embeddings To apply various machine learning algorithms for sentiment classification, including: Logistic Regression Support Vector Machine (SVM) Random Forest To evaluate and compare the performance of these models using standard evaluation metrics such as accuracy, precision, recall, and F1-score
+Match 95: 4 Scope and Limitations
+Scope
+: This study focuses on the application of machine learning techniques for sentiment analysis of product reviews
+Match 102:  Limitations
+: Despite its contributions, this study has several limitations:
+The research focuses only on traditional machine learning models and does not include deep learning approaches such as Long Short-Term Memory (LSTM) networks or transformer-based models like BERT
+Match 107: 5 Thesis Organization This thesis is structured into six chapters, each addressing a specific aspect of the research:
+Chapter1: Introduction Provides an overview of the research topic, defines the problem, outlines the objectives, and discusses the scope and limitations of the study
+Match 108:  Chapter2: Background and Literature Review
+Presents the theoretical background of sentiment analysis and reviews previous studies related to text representation and machine learning techniques
+Match 109:  Chapter 3: Proposed Methodology
+Describes the system architecture, feature extraction methods, and machine learning models used in the study
+Match 112:  Chapter 6: Conclusion and Future Work
+Summarizes the findings of the study and suggests directions for future research
+Match 113:  Chapter 2
+: Background and Literature Review
+2
+Match 115:  It also reviews previous studies related to the use of machine learning methods for sentiment classification, with a particular focus on how textual data is represented
+Match 118:  The second section presents a critical review of relevant literature, highlighting key contributions, limitations, and research gaps that motivate this study
+Match 129: 
+Sentiment analysis can be performed at different levels:
+Document-level Sentence-level Aspect-level This study focuses on document-level sentiment classification
+, where each review is treated as a single unit and classified accordingly
+Match 154: 3 Literature Review
+Sentiment analysis has been extensively studied, with numerous approaches focusing on improving classification performance
+Match 170: 4 Research Gap
+Based on the literature review, the following research gaps are identified:
+Lack of comprehensive comparison between BoW
+, TF-IDF, and Word Embeddings
+Match 173:  This study aims to address these gaps by conducting a systematic comparative analysis
+Match 175: 5 Summary
+This chapter provided a detailed overview of the theoretical background related to sentiment analysis and text representation techniques
+Match 180:  It also reviewed the most relevant studies in the literature and identified the existing research gaps
+Match 182: 
+The primary goal of this study is to investigate how different text representation techniques influence the performance of traditional machine learning algorithms in classifying customer reviews according to their sentiment polarity
+Match 293: 
+To ensure a comprehensive comparison, three widely used classification algorithms were selected in this research:
+Logistic Regression (LR) Support Vector Machine (SVM) Random Forest (RF) These algorithms have been extensively applied in sentiment analysis literature due to their effectiveness in handling high-dimensional textual data
+Match 411:  In this study, the review text is used as the input feature, while the star rating is converted into a sentiment label
+Match 584: 1 Introduction
+This chapter summarizes the work completed in this project and highlights the main findings obtained from the comparative experimental study
+Match 588:  The study followed a complete experimental pipeline that included dataset loading, text preprocessing, binary sentiment labeling, feature extraction, model training, and performance evaluation
+Match 603: 
+The study evaluates English product reviews only, so multilingual sentiment analysis is outside the current scope
+Match 616: 
+References
+*
+Pang, B

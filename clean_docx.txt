@@ -1,0 +1,604 @@
+﻿ -479425 -264371 0 0 5046345 -247650 0 0 Mansoura University Faculty of Computers and Information Science Department of Computer Science
+Comparative Analysis of Text Representation Techniques for Product Review Sentiment Analysis Using Machine Learning
+تحليل مقارن لأساليب تمثيل النصوص لتحليل مشاعر مراجعات المنتجات باستخدام التعلم الآلي
+M.Sc. Proposal
+Submitted by
+Shahd Hossam Roshdy
+Under Supervision of
+Prof. Shahenda Sarhan Prof. Hamdi H
+en
+idi
+Date Submitted
+July 2
+, 2026
+Table of Contents
+Chapter 1: Introduction PAGEREF _Toc233922924 \h 5
+1.1 Overview PAGEREF _Toc233922925 \h 6
+1.2 Problem Statement PAGEREF _Toc233922926 \h 7
+1.3 Objectives PAGEREF _Toc233922927 \h 8
+1.4 Scope and Limitations PAGEREF _Toc233922928 \h 8
+1.5 Thesis Organization PAGEREF _Toc233922929 \h 10
+Chapter 2: Background and Literature Review PAGEREF _Toc233922930 \h 11
+2.1 Introduction PAGEREF _Toc233922931 \h 12
+2.2 Background PAGEREF _Toc233922932 \h 12
+2.3 Literature Review PAGEREF _Toc233922933 \h 15
+2.4 Research Gap PAGEREF _Toc233922934 \h 16
+2.5 Summary PAGEREF _Toc233922935 \h 17
+Chapter 3: Proposed Methodology PAGEREF _Toc233922936 \h 18
+3.1 Introduction PAGEREF _Toc233922937 \h 19
+3.2 Research Methodology PAGEREF _Toc233922938 \h 20
+3.3 Proposed System Architecture PAGEREF _Toc233922939 \h 21
+3.4 Data Collection PAGEREF _Toc233922940 \h 24
+3.5 Data Preprocessing PAGEREF _Toc233922941 \h 26
+1. 3.6 Feature Extraction PAGEREF _Toc233922942 \h 31
+1. 3.7 Machine Learning Models PAGEREF _Toc233922943 \h 37
+3. 3.8 Experimental Design PAGEREF _Toc233922944 \h 43
+11. 3.9 Performance Evaluation PAGEREF _Toc233922945 \h 45
+12. 3.10 Proposed Algorithm PAGEREF _Toc233922946 \h 48
+13. 3.11 Chapter Summary PAGEREF _Toc233922947 \h 49
+Chapter 4: Implementation and Experimental Setup PAGEREF _Toc233922948 \h 50
+4.1 Introduction PAGEREF _Toc233922949 \h 51
+4.2 Technologies and Tools PAGEREF _Toc233922950 \h 51
+4.3 Dataset Description PAGEREF _Toc233922951 \h 51
+4.4 Exploratory Data Analysis PAGEREF _Toc233922952 \h 52
+4.5 Data Preprocessing and Sentiment Labeling PAGEREF _Toc233922953 \h 53
+4.6 Feature Extraction Implementation PAGEREF _Toc233922954 \h 54
+4.7 Machine Learning Models PAGEREF _Toc233922955 \h 55
+4.8 Experimental Setup PAGEREF _Toc233922956 \h 56
+4.9 Chapter Summary PAGEREF _Toc233922957 \h 57
+Chapter 5: Results and Discussion PAGEREF _Toc233922958 \h 58
+5.1 Introduction PAGEREF _Toc233922959 \h 59
+5.2 Evaluation Metrics PAGEREF _Toc233922960 \h 59
+5.3 Experimental Results PAGEREF _Toc233922961 \h 59
+5.4 Comparative Visualization of Results PAGEREF _Toc233922962 \h 60
+5.5 Discussion PAGEREF _Toc233922963 \h 62
+5.6 Comparison with Previous Studies PAGEREF _Toc233922964 \h 63
+5.7 Chapter Summary PAGEREF _Toc233922965 \h 63
+Chapter 6: Conclusion and Future Work PAGEREF _Toc233922966 \h 64
+6.1 Introduction PAGEREF _Toc233922967 \h 65
+6.2 Conclusion PAGEREF _Toc233922968 \h 65
+6.3 Main Contributions PAGEREF _Toc233922969 \h 65
+6.4 Limitations PAGEREF _Toc233922970 \h 66
+6.5 Future Work PAGEREF _Toc233922971 \h 66
+6.6 Final Summary PAGEREF _Toc233922972 \h 66
+References PAGEREF _Toc233922973 \h 67
+*Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., &amp; Harshman, R.(1990). Indexing by latent semantic analysis. PAGEREF _Toc233922974 \h 67 Abbreviation Full Term NLP Natural Language Processing ML Machine Learning AI Artificial Intelligence BoW Bag of Words TF Term Frequency IDF Inverse Document Frequency TF-IDF Term Frequency-Inverse Document Frequency SVM Support Vector Machine RF Random Forest LR Logistic Regression NB Naïve Bayes F1-score Harmonic Mean of Precision and Recall API Application Programming Interface CSV Comma-Separated Values URL Uniform Resource Locator Chapter 1
+: Introduction 1.1 Overview
+In recent years, the rapid advancement of digital technologies and the widespread adoption of e-commerce platforms have significantly transformed consumer behavior
+. Online marketplaces such as Amazon and similar platforms allow customers to share their experiences, opinions, and feedback about products through textual reviews. These reviews represent a valuable source of information that can be leveraged by organizations to understand customer satisfaction, improve product quality, and enhance decision-making processes.
+With the exponential growth in the volume of user-generated content, analyzing these reviews manually has become increasingly impractical. The large-scale nature of such data requires automated techniques capable of processing and extracting meaningful insights efficiently and accurately.
+Natural Language Processing (NLP), a subfield of artificial intelligence, plays a crucial role in enabling machines to understand and analyze human language. One of the most important applications of NLP is sentiment analysis
+, which focuses on identifying the emotional tone expressed in textual data. Sentiment analysis systems aim to classify text into categories such as positive, negative, or neutral, providing valuable insights into public opinion and customer attitudes.
+Machine learning techniques have been widely used to perform sentiment analysis tasks. These techniques rely on training models using labeled datasets to automatically classify unseen text. However, the performance of these models is not determined solely by the choice of algorithm. A critical factor influencing their effectiveness is how textual data is represented before being processed.
+Textual data is inherently unstructured, which makes it unsuitable for direct use in machine learning models. Therefore, it must be transformed into a numerical representation through feature extraction techniques. Different text representation methods capture different aspects of language, such as word frequency, importance, and semantic meaning. Consequently, the choice of representation technique can significantly impact the performance of sentiment classification models.
+1.2 Problem Statement Despite the significant progress achieved in sentiment analysis using machine learning, a key challenge remains in determining the most effective way to represent textual data.
+Many existing studies in the field primarily focus on improving classification accuracy by experimenting with different machine learning algorithms such as Logistic Regression, Support Vector Machines, and Random Forest. While these approaches have demonstrated strong performance, they often overlook the critical role of text representation in influencing model outcomes.
+Text representation techniques such as Bag of Words (
+BoW
+), TF-IDF, and Word Embeddings differ in how they capture linguistic information. For example, some methods focus on word frequency, while others attempt to capture semantic relationships between words. As a result, using different representation techniques with the same classification model can lead to significantly different results.
+However, there is a lack of comprehensive studies that systematically compare these techniques within the same experimental framework, particularly in the context of product review sentiment analysis. Additionally, limited attention has been given to understanding how these representations affect model behavior
+, interpretability, and overall performance.
+Therefore, this research addresses the following problem:
+How do different text representation techniques impact the performance of machine learning models in sentiment analysis of product reviews?
+1.3 Objectives
+The primary aim of this research is to investigate and compare the effectiveness of different text representation techniques in sentiment analysis tasks. To achieve this aim, the study is guided by the following objectives:
+To explore and implement multiple text representation techniques, including: Bag of Words (
+BoW
+)
+Term Frequency-Inverse Document Frequency (TF-IDF) Word Embeddings To apply various machine learning algorithms for sentiment classification, including: Logistic Regression Support Vector Machine (SVM) Random Forest To evaluate and compare the performance of these models using standard evaluation metrics such as accuracy, precision, recall, and F1-score. To analyze the influence of different feature extraction techniques on model performance and behavior. To identify the most effective combination of text representation technique and machine learning model for sentiment analysis of product reviews
+.
+1.4 Scope and Limitations
+Scope
+: This study focuses on the application of machine learning techniques for sentiment analysis of product reviews. The scope of the research includes:
+Binary sentiment classification (positive vs. negative). Use of structured datasets containing labeled product reviews. Implementation of traditional machine learning algorithms. Comparative analysis of multiple text representation techniques. Evaluation using standard performance metrics. Limitations
+: Despite its contributions, this study has several limitations:
+The research focuses only on traditional machine learning models and does not include deep learning approaches such as Long Short-Term Memory (LSTM) networks or transformer-based models like BERT. The dataset used is limited to English-language reviews, which may affect generalizability to other languages. Contextual and nuanced linguistic features such as sarcasm and irony may not be fully captured. Results may vary depending on dataset characteristics such as size, domain, and class distribution. 1.5 Thesis Organization This thesis is structured into six chapters, each addressing a specific aspect of the research:
+Chapter1: Introduction Provides an overview of the research topic, defines the problem, outlines the objectives, and discusses the scope and limitations of the study. Chapter2: Background and Literature Review
+Presents the theoretical background of sentiment analysis and reviews previous studies related to text representation and machine learning techniques. Chapter 3: Proposed Methodology
+Describes the system architecture, feature extraction methods, and machine learning models used in the study. Chapter 4: Implementation and Experimental Setup
+Details the tools, technologies, dataset, and experimental procedures used to conduct the research. Chapter 5: Results and Discussion
+Presents the experimental results and provides a detailed analysis and comparison of different approaches. Chapter 6: Conclusion and Future Work
+Summarizes the findings of the study and suggests directions for future research. Chapter 2
+: Background and Literature Review
+2.1 Introduction
+This chapter presents the theoretical foundation and background necessary for understanding sentiment analysis and text representation techniques. It also reviews previous studies related to the use of machine learning methods for sentiment classification, with a particular focus on how textual data is represented.
+The chapter is divided into two main sections. The first section provides background information on Natural Language Processing, sentiment analysis, text preprocessing, and feature extraction techniques. The second section presents a critical review of relevant literature, highlighting key contributions, limitations, and research gaps that motivate this study.
+2.2 Background
+2.2.1 Natural Language Processing (NLP)
+Natural Language Processing (NLP) is a branch of artificial intelligence that focuses on enabling computers to understand, interpret, and generate human language. NLP combines techniques from linguistics, computer science, and machine learning to process textual and spoken data.
+NLP applications include:
+Machine translation Text summarization Speech recognition Sentiment analysis In this research, NLP techniques are applied to preprocess textual data and prepare it for feature extraction and classification.
+2.2.2 Sentiment Analysis
+Sentiment analysis, also known as opinion mining, is a computational approach used to identify and classify opinions expressed in text. It aims to determine whether a piece of text expresses a positive, negative, or neutral sentiment.
+Sentiment analysis can be performed at different levels:
+Document-level Sentence-level Aspect-level This study focuses on document-level sentiment classification
+, where each review is treated as a single unit and classified accordingly.
+2.2.3 Text Preprocessing
+Text preprocessing is a crucial step in preparing raw textual data for analysis. It involves cleaning and transforming text to improve model performance.
+Common preprocessing steps include:
+Tokenization Lowercasing Stop-word removal Stemming and lemmatization Removing punctuation and special characters These steps reduce noise and improve the quality of extracted features.
+2.2.4 Text Representation Techniques
+Transforming text into numerical form is essential for applying machine learning algorithms.
+2.2.4.1 Bag of Words (
+BoW
+)
+The Bag of Words model represents text as a collection of word frequencies, ignoring word order and context.
+Advantages:
+Simple and effective Easy to implement Limitations:
+Ignores context High dimensionality 2.2.4.2 TF-IDF
+TF-IDF improves upon BoW by weighting words based on their importance.
+Advantages:
+Reduces the influence of common words Improves performance Limitations:
+Does not capture semantic meaning 2.2.4.3 Word Embeddings
+Word embeddings represent words as dense vectors capturing semantic relationships.
+Examples include:
+Word2Vec GloVe Advantages:
+Captures meaning and context Dense representation Limitations:
+Computationally expensive May require large datasets 2.2.5 Machine Learning Models
+Logistic Regression Support Vector Machine (SVM) Random Forest These models are widely used for classification tasks including sentiment analysis.
+2.3 Literature Review
+Sentiment analysis has been extensively studied, with numerous approaches focusing on improving classification performance.
+One of the earliest and most influential studies was conducted by Pang and Lee (2002), who explored the use of machine learning techniques for sentiment classification of movie reviews. Their findings demonstrated that algorithms such as Naïve Bayes, Maximum Entropy, and Support Vector Machines can achieve high accuracy when appropriate feature representations are used.
+Paper link:
+https://aclanthology.org/W02-1011/
+Another significant contribution was made by Liu (2012), who provided a comprehensive overview of sentiment analysis and opinion mining. His work highlighted the importance of analyzing customer opinions in large-scale datasets and discussed various techniques used in sentiment classification.
+Paper link:
+https://arxiv.org/abs/1305.6143
+Several studies have also investigated the role of feature extraction techniques in sentiment analysis. Research findings indicate that TF-IDF generally outperforms the Bag of Words model due to its ability to assign weights based on word importance across documents.
+More recent approaches have introduced word embeddings, which capture semantic relationships between words. These methods have shown improved performance in understanding context and meaning compared to traditional techniques.
+However, despite these advancements, several limitations exist in current research:
+Many studies focus mainly on improving model accuracy rather than analyzing feature representation. There is a lack of systematic comparison between multiple text representation techniques. Limited research explores how feature representation affects model interpretability and behavior. 2.4 Research Gap
+Based on the literature review, the following research gaps are identified:
+Lack of comprehensive comparison between BoW
+, TF-IDF, and Word Embeddings. Insufficient analysis of the impact of feature extraction on model performance. Limited integration of multiple machine learning models within a unified framework. This study aims to address these gaps by conducting a systematic comparative analysis.
+2.5 Summary
+This chapter provided a detailed overview of the theoretical background related to sentiment analysis and text representation techniques. It also reviewed key studies in the field and identified important research gaps.
+These findings form the foundation for the proposed methodology presented in the next chapter. Chapter 3
+: Proposed Methodology 3.1 Introduction
+The previous chapter presented the theoretical background of sentiment analysis, Natural Language Processing (NLP), text representation techniques, and the machine learning algorithms commonly employed in sentiment classification. It also reviewed the most relevant studies in the literature and identified the existing research gaps. Based on these findings, this chapter presents the methodology adopted to achieve the objectives of this research.
+The primary goal of this study is to investigate how different text representation techniques influence the performance of traditional machine learning algorithms in classifying customer reviews according to their sentiment polarity. To accomplish this objective, a complete experimental framework was designed and implemented. The framework begins with collecting the review dataset, followed by data preprocessing, feature extraction, model training, performance evaluation, and finally comparative analysis.
+Unlike many previous studies that evaluate only one feature extraction technique, this research compares multiple textual representation methods under identical experimental conditions. This ensures that any observed differences in performance are mainly attributed to the representation technique rather than differences in datasets or experimental settings.
+The proposed methodology follows the standard machine learning pipeline used in text classification problems while emphasizing the comparison between different feature extraction approaches. The implementation was carried out using Python programming language and several machine learning libraries, including Scikit-learn, Pandas, NumPy, Matplotlib, and Seaborn.
+The overall workflow of the proposed system consists of six main stages:
+Data Collection Data Preprocessing Feature Extraction Model Training Model Evaluation Performance Comparison Each stage is discussed in detail throughout this chapter.
+3.2 Research Methodology
+This research adopts an experimental quantitative methodology to evaluate the effectiveness of different text representation techniques for sentiment analysis.
+The experimental methodology was selected because it allows objective comparison between different machine learning approaches using the same dataset and evaluation metrics. The experiments were conducted under identical conditions to ensure fairness and reproducibility.
+The proposed methodology consists of a sequence of interconnected phases. Each phase performs a specific task that contributes to the final sentiment prediction model.
+The methodology can be summarized as follows:
+Collect a benchmark dataset containing customer reviews. Perform data cleaning and preprocessing. Convert textual reviews into numerical feature vectors. Train different machine learning classifiers. Evaluate each classifier using multiple performance metrics. Compare all experimental results. Identify the best-performing feature representation technique. Figure 3.1 illustrates the overall research methodology.
+Figure 3.1 Proposed Research Methodology
+يمكنك رسمه في Word باستخدام SmartArt أو Visio بالشكل التالي
+: Amazon Reviews Dataset │ ▼ Data Preprocessing │ ▼ Feature Extraction Stage ┌──────────┬──────────┬──────────┐ │ │ │ BoW TF-IDF LSA │ │ │ └──────────┼──────────┘ ▼ Machine Learning Algorithms ┌──────────┬──────────────┬──────────┐ │ │ │ Logistic Support Random
+Regression Vector Machine Forest │ │ │ └──────────┼──────────────┘ ▼ Performance Evaluation ▼ Comparative Analysis
+3.3 Proposed System Architecture
+The proposed system consists of several sequential modules that transform raw customer reviews into sentiment predictions.
+The first module is responsible for collecting customer reviews from the Amazon Fine Food Reviews dataset. The collected reviews are then passed to the preprocessing module, where irrelevant characters, punctuation marks, stop words, and unnecessary spaces are removed.
+After preprocessing, the cleaned textual data is transformed into numerical feature vectors using three different feature extraction techniques:
+Bag-of-Words (
+BoW
+) TF-IDF Latent Semantic Analysis (LSA) Each representation is then supplied independently to three machine learning classifiers:
+Logistic Regression Support Vector Machine (SVM) Random Forest Finally, the trained models are evaluated using several performance metrics, including Accuracy, Precision, Recall, F1-score, ROC-AUC, and Confusion Matrix.
+The complete architecture of the proposed system is illustrated in Figure 3.2
+.
+Figure 3.2 Proposed System Architecture Raw Customer Reviews │ ▼ Text Preprocessing │ ▼ Cleaned Review Text │ ▼ Feature Extraction Module ┌─────────────┬─────────────┬─────────────┐ │ │ │ BoW TF-IDF LSA │ │ │ └─────────────┼─────────────┘ ▼ Machine Learning Classification ┌─────────┬────────────┬───────────┐ │ │ │ Logistic SVM Random Forest Regression │ │ │ └─────────┼────────────┘ ▼ Performance Evaluation ▼ Comparative Performance Report
+3.4 Data Collection
+The dataset selected for this research is the Amazon Fine Food Reviews Dataset
+, which is publicly available on Kaggle and widely used as a benchmark dataset for sentiment analysis studies.
+The dataset contains customer reviews collected from Amazon's food products over several years. Each review consists of textual feedback accompanied by a numerical rating assigned by the customer.
+The dataset includes the following attributes: Attribute Description Id Unique review identifier ProductId Product identifier UserId Customer identifier ProfileName Customer name HelpfulnessNumerator Helpful votes HelpfulnessDenominator Total votes Score Rating from 1 to 5 Time Review timestamp Summary Review summary Text Complete review
+The Text column serves as the primary input to the sentiment analysis models, while the Score column is used to generate the sentiment labels.
+The original dataset contains both positive and negative reviews, as well as neutral reviews. Since this research focuses on binary sentiment classification, neutral reviews are excluded from the experiments.
+3.4.1 Sentiment Label Generation
+The review scores were converted into binary sentiment labels according to the following rule: Amazon Rating Sentiment Label 1–2 Stars Negative (0) 3 Stars Removed 4–5 Stars Positive (1)
+This labeling strategy has been widely adopted in previous sentiment analysis research because reviews with a rating of three stars often represent neutral or ambiguous opinions.
+To automate this process, the following function was implemented in Python: def assign_sentiment
+(score): if score &lt;= 2: return 0 elif score &gt;= 4: return 1 else: return np.nan
+3.5 Data Preprocessing
+3.5.1 Introduction
+Raw textual data collected from online platforms often contains a considerable amount of irrelevant information, including punctuation marks, numerical values, special symbols, inconsistent capitalization, and unnecessary white spaces. Such noise negatively affects the learning process of machine learning algorithms and may reduce classification accuracy.
+Therefore, before extracting textual features, the dataset undergoes a comprehensive preprocessing stage to convert raw customer reviews into clean and standardized text suitable for machine learning models.
+The preprocessing pipeline adopted in this research follows several sequential steps that aim to reduce noise while preserving the semantic information contained within the reviews.
+Figure 3.3 Text Preprocessing Pipeline Raw Review │ ▼
+Convert to Lowercase │ ▼
+Remove Punctuation │ ▼
+Remove Numbers │ ▼
+Remove Extra Spaces │ ▼
+Remove Stop Words │ ▼
+Clean Review
+3.5.2 Lowercase Conversion
+The first preprocessing step converts all characters into lowercase.
+This transformation ensures that words such as:
+Good
+and
+good
+are treated as identical terms rather than two separate features.
+Lowercasing significantly reduces vocabulary size and improves the consistency of textual representation.
+Example:
+Original Review
+This Product Is AMAZING!
+After Lowercasing
+this product is amazing!
+3.5.3 Removing Punctuation
+Punctuation marks generally do not contribute meaningful semantic information for sentiment classification.
+Examples include
+. , ! ? : ; " ' These symbols were removed using Regular Expressions (Regex).
+Example
+Before
+Amazing!!!
+After
+Amazing
+3.5.4 Removing Numerical Values
+Customer reviews occasionally contain product numbers, prices, dates, or quantities.
+Examples
+I bought 3 packs.
+After preprocessing
+I bought packs
+Since numerical values usually do not contribute directly to sentiment classification, they were removed.
+3.5.5 Removing Extra White Spaces
+During preprocessing, multiple consecutive spaces may appear after removing punctuation or numbers.
+Example
+Before This product is good
+After This product is good
+This step improves text consistency.
+3.5.6 Stop Word Removal
+Stop words are extremely common words that appear frequently but carry little semantic meaning.
+Examples include
+the is are an and of for in Removing these words reduces feature dimensionality and improves computational efficiency.
+Example
+Original
+This product is very good
+After Stop-word Removal
+product good
+3.5.7 Text Cleaning Function
+All preprocessing operations were integrated into a single cleaning function implemented in Python.
+The function performs:
+Lowercasing Removing punctuation Removing numbers Removing unnecessary spaces The cleaned reviews are then stored for feature extraction.
+3.6 Feature Extraction
+3.6.1 Introduction
+Machine learning algorithms cannot process textual information directly. Consequently, textual reviews must be transformed into numerical vectors before classification.
+This transformation process is referred to as Feature Extraction or Text Representation
+.
+The quality of extracted features greatly influences the predictive performance of machine learning models.
+To investigate this impact, three different feature extraction techniques were implemented and compared:
+Bag-of-Words (
+BoW
+) TF-IDF Latent Semantic Analysis (LSA) Each technique captures textual information differently, allowing a comprehensive comparison of their effectiveness.
+3.6.2 Bag-of-Words (
+BoW
+)
+Bag-of-Words is one of the earliest and simplest techniques for representing textual documents.
+It constructs a vocabulary containing all unique words appearing in the corpus.
+Each review is represented by a vector whose elements correspond to the occurrence frequency of each word.
+For example,
+Vocabulary good
+bad
+food
+service
+Review good food good
+Vector Representation [2 0 1 0]
+where
+good = 2 bad = 0 food = 1 service = 0 Mathematical Representation
+If
+V
+denotes the vocabulary containing n words, then every document is represented by
+where
+represents the frequency of the ith word.
+Advantages
+Easy to implement Fast computation Good baseline model Limitations
+Ignores word order Ignores semantic meaning Produces sparse vectors High dimensionality 3.6.3 TF-IDF
+TF-IDF extends Bag-of-Words by assigning weights based on the importance of words.
+Frequently occurring words inside one document receive higher weights.
+Words appearing in almost every document receive lower weights.
+The TF-IDF score is computed as
+where
+is the frequency of term
+t
+inside document
+d
+and
+where
+N
+is the total number of documents
+and
+df
+is the number of documents containing term
+t.
+Advantages
+Reduces influence of common words Better discrimination between reviews Frequently improves classification accuracy Limitations
+Still ignores semantic similarity Generates sparse vectors 3.6.4 Latent Semantic Analysis (LSA)
+Unlike BoW and TF-IDF, Latent Semantic Analysis attempts to capture latent semantic relationships among words.
+In this research, LSA was implemented using two sequential stages.
+Stage 1
+Generate TF-IDF matrix.
+Stage 2
+Apply Truncated Singular Value Decomposition (SVD).
+The decomposition is expressed as
+where
+A
+represents the TF-IDF matrix,
+U
+contains document vectors,
+Σ
+contains singular values,
+and
+V
+contains word vectors.
+Only the largest singular values are retained, producing a lower-dimensional semantic space.
+This dimensionality reduction decreases sparsity while preserving the most informative semantic structure.
+Advantages
+Dense representation Captures hidden semantic relationships Reduces dimensionality Faster training after reduction Limitations
+More computationally expensive Information loss may occur if too few components are retained Figure 3.4 Feature Extraction Comparison Review │ ┌────────────┼─────────────┐ │ │ │ BoW TF-IDF LSA │ │ │ Sparse Count Weighted Dense Semantic Representation Representation Representation
+3.7 Machine Learning Models
+After transforming textual reviews into numerical feature vectors, supervised machine learning algorithms are employed to classify customer reviews into positive or negative sentiment categories. Machine learning algorithms learn patterns from labeled training data and subsequently predict the sentiment of previously unseen reviews.
+To ensure a comprehensive comparison, three widely used classification algorithms were selected in this research:
+Logistic Regression (LR) Support Vector Machine (SVM) Random Forest (RF) These algorithms have been extensively applied in sentiment analysis literature due to their effectiveness in handling high-dimensional textual data.
+Each classifier was trained separately using every feature extraction technique discussed in the previous section. Consequently, a total of nine experimental combinations were evaluated.
+3.7.1 Logistic Regression
+Logistic Regression is one of the most widely used supervised machine learning algorithms for binary classification problems. Unlike linear regression, which predicts continuous values, Logistic Regression estimates the probability that an observation belongs to a particular class.
+In sentiment analysis, Logistic Regression predicts whether a review expresses a positive or negative opinion.
+The algorithm uses the Sigmoid Function
+, which transforms the output into a probability value ranging between 0 and 1.
+The mathematical formulation of the Sigmoid Function is given by:
+where: Symbol Description x Input feature vector w Weight vector b Bias term P(y=1) Probability of belonging to the positive class
+The decision rule is defined as:
+If
+the review is classified as Positive
+.
+Otherwise, it is classified as Negative
+.
+Advantages
+Fast training. Performs well on high-dimensional text data. Easy to interpret. Produces probability estimates. Limitations
+Assumes linear separability. Performance decreases when classes are highly nonlinear. Algorithm 3.1 Logistic Regression Input:
+Training dataset
+Initialize model parameters
+Repeat until convergence
+Compute predicted probabilities
+Calculate classification error
+Update weights using gradient descent
+End
+Return trained model
+3.7.2 Support Vector Machine (SVM)
+Support Vector Machine is one of the most successful machine learning algorithms for text classification tasks.
+The main objective of SVM is to identify the optimal decision boundary (hyperplane) that separates positive and negative reviews while maximizing the margin between the two classes.
+The separating hyperplane is represented as
+where
+w represents the normal vector. b represents the bias. The optimization objective is
+subject to
+for every training sample.
+Unlike Logistic Regression, SVM focuses on maximizing the margin between classes rather than estimating probabilities.
+Advantages
+Excellent performance on sparse text data. Handles high-dimensional datasets efficiently. Less susceptible to overfitting. Limitations
+Training becomes slower on very large datasets. Hyperparameter tuning is required. Algorithm 3.2 Support Vector Machine Input:
+Training Dataset
+Map reviews into feature vectors
+Search for optimal separating hyperplane
+Maximize classification margin
+Store support vectors
+Return trained classifier
+3.7.3 Random Forest
+Random Forest is an ensemble learning algorithm based on constructing multiple Decision Trees.
+Instead of relying on a single tree, Random Forest combines predictions from numerous trees through majority voting.
+Each tree is trained using
+Random subsets of training samples. Random subsets of input features. This randomness improves generalization and reduces overfitting.
+Suppose
+T
+decision trees are generated.
+The final prediction is
+where
+each tree votes independently.
+Advantages
+Robust against noisy data. Reduces overfitting. Good predictive performance. Limitations
+Longer training time. Less interpretable than linear models. Algorithm 3.3 Random Forest Input:
+Training Dataset
+Generate bootstrap samples
+Build multiple Decision Trees
+Predict each tree independently
+Combine predictions using majority voting
+Return final prediction
+3.8 Experimental Design
+To ensure fair comparison between different feature extraction techniques, all experiments were conducted under identical conditions.
+The experimental workflow consists of the following steps:
+Load Amazon Fine Food Reviews Dataset. Perform preprocessing. Generate sentiment labels. Split data into training and testing sets. Apply feature extraction. Train machine learning models. Evaluate performance. Compare results. Each experiment differs only in the feature extraction method, while all other experimental settings remain unchanged.
+Figure 3.5 Experimental Workflow Dataset │ ▼
+Preprocessing │ ▼
+Train/Test Split │ ▼
+Feature Extraction │ ▼
+Model Training │ ▼
+Prediction │ ▼
+Evaluation
+3.8.1 Train-Test Split
+The processed dataset was divided into two subsets:
+Training Dataset Testing Dataset The training set is used to build the classification model, whereas the testing set evaluates model performance on unseen reviews.
+Using separate datasets helps estimate the model's ability to generalize to new customer reviews.
+3.8.2 Hyperparameter Settings
+To maintain fairness across all experiments, fixed hyperparameters were used throughout the implementation.
+Examples include: Parameter Value max_features 20000 min_df 2 max_df 0.95 ngram_range (1,2) stop_words English
+These parameters were selected to balance computational efficiency and classification performance.
+3.9 Performance Evaluation
+The effectiveness of each classifier was assessed using several evaluation metrics.
+3.9.1 Accuracy
+Accuracy measures the percentage of correctly classified reviews.
+where
+TP = True Positive
+TN = True Negative
+FP = False Positive
+FN = False Negative
+3.9.2 Precision
+Precision measures how many predicted positive reviews are actually positive.
+3.9.3 Recall
+Recall measures how many actual positive reviews are correctly identified.
+3.9.4 F1-Score
+The F1-score combines Precision and Recall into one metric.
+3.9.5 ROC-AUC
+Receiver Operating Characteristic (ROC) evaluates the ability of a classifier to distinguish between positive and negative classes.
+The Area Under the Curve (AUC) summarizes the overall classification performance.
+Higher AUC values indicate better classification capability.
+3.9.6 Confusion Matrix
+A Confusion Matrix summarizes classification performance by comparing predicted labels with actual labels. Actual / Predicted Positive Negative Positive TP FN Negative FP TN
+The confusion matrix provides detailed insight into different types of classification errors.
+3.10 Proposed Algorithm
+The complete methodology followed in this research is summarized below.
+Algorithm 3.4 Proposed Sentiment Analysis Framework Input:
+Amazon Fine Food Reviews Dataset
+Step 1
+Load Dataset
+Step 2
+Generate Binary Sentiment Labels
+Step 3
+Clean Text
+Step 4
+Split Dataset
+Step 5
+Extract Features BoW TF-IDF LSA
+Step 6
+Train Logistic Regression Support Vector Machine Random Forest
+Step 7
+Predict Test Samples
+Step 8
+Evaluate Accuracy Precision Recall F1-score ROC-AUC
+Step 9
+Compare Experimental Results
+Output
+Best Feature Representation
++
+Best Machine Learning Model
+3.11 Chapter Summary
+This chapter presented the proposed methodology adopted in this research for sentiment classification of product reviews. It described the overall research workflow, beginning with data collection and preprocessing, followed by feature extraction using Bag-of-Words, TF-IDF, and Latent Semantic Analysis (LSA). The chapter also discussed the three supervised machine learning algorithms employed in the experiments: Logistic Regression, Support Vector Machine, and Random Forest.
+Furthermore, the experimental design, hyperparameter settings, and evaluation metrics were presented to ensure a systematic and fair comparison between different feature extraction techniques. The next chapter describes the implementation details and experimental setup, including the software environment, dataset characteristics, implementation procedures, and execution of the proposed framework. Chapter 4
+: Implementation and Experimental Setup
+4.1 Introduction
+This chapter describes the practical implementation of the proposed sentiment analysis framework. It explains the software environment, dataset characteristics, preprocessing pipeline, feature extraction techniques, machine learning models, and experimental settings used to compare the effect of different text representation methods on classification performance.
+4.2 Technologies and Tools
+The implementation was developed in Python using a notebook-based workflow. Python was selected because it provides mature libraries for data processing, natural language processing, machine learning, and visualization. The main tools used in the project are summarized in Table 4.1. Tool / Library Purpose Python Primary programming language used to implement the experimental pipeline. Jupyter Notebook Interactive environment used for exploratory analysis and experiment execution. pandas and NumPy Dataset loading, inspection, transformation, and numerical operations. scikit-learn Feature extraction, train-test splitting, model training, and evaluation metrics. Matplotlib and Seaborn Generation of experimental charts, heatmaps, and model comparison figures. Regular Expressions Text normalization, HTML removal, punctuation removal, and whitespace cleanup.
+Table 4.1 Software tools and libraries used in the implementation
+4.3 Dataset Description
+The dataset used in this project is the Amazon Fine Food Reviews dataset. It contains 568,454 product reviews with review text, star ratings, product identifiers, user metadata, timestamps, and helpfulness information. In this study, the review text is used as the input feature, while the star rating is converted into a sentiment label. Attribute Description Text Original customer review content used as the main textual input. Score Star rating from 1 to 5 used to derive the sentiment class. Summary Short user-written review summary; inspected but not used as the main feature. ProductId / UserId Metadata fields that identify products and users. Helpfulness fields Helpful vote information available in the dataset but outside the main classification target.
+The following code screenshot shows the implementation fragment used in this stage of the experimental pipeline.
+Figure 4.1 Code screenshot for dataset loading and path handling
+Table 4.2 Main dataset attributes
+4.4 Exploratory Data Analysis
+Exploratory analysis was performed before model training to understand the rating distribution and the approximate length of the reviews. This step is important because sentiment datasets often contain class imbalance, and product reviews can vary significantly in length and content.
+Figure 4.2 Distribution of review scores and review length
+Figure 4.2 shows the distribution of star ratings and the sampled review length distribution. The dataset is dominated by positive reviews, which is typical in many e-commerce review collections. This imbalance was considered during sampling and splitting by using stratified sampling to preserve the original class ratio.
+4.5 Data Preprocessing and Sentiment Labeling
+The preprocessing stage transforms raw user reviews into a cleaner representation suitable for machine learning. Ratings of 1 and 2 are labeled as negative, ratings of 4 and 5 are labeled as positive, and neutral reviews with rating 3 are excluded to create a clearer binary classification problem. The cleaning function lowercases text, removes HTML tags, removes non-alphabetic symbols, collapses repeated whitespace, and removes empty reviews.
+Negative class: reviews with scores 1 or 2.
+Figure 4.3 Code screenshot for sentiment labeling and text cleaning
+Positive class: reviews with scores 4 or 5.
+Neutral class: reviews with score 3, excluded to reduce ambiguity.
+Final experiment sample: 50,000 reviews selected using stratified sampling.
+Train-test split: 80% training and 20% testing with a fixed random state.
+Figure 4.4 Sentiment class distribution after labeling
+4.6 Feature Extraction Implementation
+Three text representation techniques were implemented to evaluate how the choice of feature representation affects sentiment classification. Bag-of-Words captures raw term occurrence, TF-IDF assigns lower weight to frequent non-discriminative terms, and dense LSA embeddings use Truncated SVD to project the TF-IDF matrix into a lower-dimensional latent semantic space. Representation Implementation Key Parameters Bag-of-Words CountVectorizer 20,000 maximum features, unigrams and bigrams, English stop words removed. TF-IDF TfidfVectorizer 20,000 maximum features, unigrams and bigrams, sublinear term-frequency scaling. LSA Embeddings TF-IDF + TruncatedSVD 30,000 base TF-IDF features projected into 300 dense semantic dimensions.
+Figure 4.5 Code screenshot for BoW
+, TF-IDF, and LSA feature extraction
+Table 4.3 Text representation techniques and parameters
+4.7 Machine Learning Models
+The classification stage compares three supervised machine learning models. Logistic Regression and Linear SVM were selected because they are strong baselines for high-dimensional sparse text classification. Random Forest was included as a non-linear ensemble model to examine whether tree-based classification benefits from dense representations. Model Configuration Rationale Logistic Regression C=1.0, max_iter
+=1000, lbfgs solver Efficient linear classifier for sparse text features. Linear SVM C=1.0, max_iter
+=2000 Strong margin-based classifier for high-dimensional text classification. Random Forest 200 trees, max_depth
+=20, n_jobs
+=-1 Ensemble baseline for comparing non-linear decision behavior.
+Figure 4.6 Code screenshot for model definitions
+Table 4.4 Machine learning model configurations
+4.8 Experimental Setup
+Each representation was evaluated with each classifier, producing nine experimental combinations. The same train-test split was used across all experiments to ensure a fair comparison. Evaluation included accuracy, precision, recall, F1-score, ROC-AUC, confusion matrices, ROC curves, and training time. Setting Value Dataset Amazon Fine Food Reviews Raw records 568,454 reviews Task Binary sentiment classification Sampling 50,000 stratified reviews for faster experimentation Split 80% training and 20% testing Random state 42 Evaluation metrics Accuracy, precision, recall, F1-score, ROC-AUC, confusion matrix, training time
+Figure 4.7 Code screenshot for training and evaluation metrics
+Table 4.5 Experimental settings
+4.9 Chapter Summary
+This chapter presented the implementation environment and the experimental setup used to evaluate sentiment classification models. The next chapter presents the numerical results, visual comparisons, and interpretation of the observed performance differences between representations and models. Chapter 5
+: Results and Discussion
+5.1 Introduction
+This chapter reports and discusses the experimental results obtained from the sentiment analysis pipeline. The purpose is to determine which text representation and classifier combination provides the best balance between predictive performance and computational efficiency.
+5.2 Evaluation Metrics
+Several evaluation metrics were used because accuracy alone can be misleading in imbalanced sentiment datasets. Precision measures the correctness of positive predictions, recall measures the ability to capture positive reviews, F1-score balances precision and recall, and ROC-AUC measures ranking quality across classification thresholds. Training time was also recorded to assess practical efficiency.
+5.3 Experimental Results Representation Model Accuracy Precision Recall F1 AUC-ROC Time (s) BoW Logistic Regression 92.61 94.57 96.80 95.67 94.11 1.09 BoW SVM (
+LinearSVC
+) 91.28 94.81 94.86 94.84 91.88 31.84 BoW Random Forest 84.51 84.49 100.00 91.59 89.58 1.67 TF-IDF Logistic Regression 91.54 91.95 98.61 95.16 95.30 0.38 TF-IDF SVM (
+LinearSVC
+) 92.70 94.43 97.07 95.73 95.04 0.64 TF-IDF Random Forest 84.48 84.47 100.00 91.58 90.63 1.63 Embeddings Logistic Regression 90.12 91.73 97.04 94.31 91.81 0.90 Embeddings SVM (
+LinearSVC
+) 90.19 92.00 96.79 94.34 91.85 1.66 Embeddings Random Forest 86.56 86.33 99.89 92.62 88.80 23.42
+Table 5.1 Full experimental results for all model and representation combinations
+The best overall result was achieved by SVM (
+LinearSVC
+) with TF-IDF, reaching an F1-score of 95.73% and an accuracy of 92.70%. The mean F1-score ranking by representation shows that TF-IDF achieved the strongest average performance across the tested classifiers.
+5.4 Comparative Visualization of Results
+Figure 5.1 Model performance by representation and evaluation metric
+Figure 5.1 compares accuracy, precision, recall, F1-score, and ROC-AUC across the nine experimental combinations. Linear models perform consistently well with sparse text representations, confirming that weighted lexical features remain highly effective for review sentiment classification.
+Figure 5.2 F1-score heatmap by model and representation
+Figure 5.2 focuses on F1-score, which is especially important because the dataset is imbalanced. The heatmap highlights the strongest combinations and makes it easier to compare model stability across different feature representations.
+Figure 5.3 ROC curves for all experimental combinations
+Figure 5.3 presents ROC curves for each representation. Higher curves indicate stronger separation between positive and negative reviews. The ROC-AUC values confirm that TF-IDF and linear classifiers provide strong ranking performance.
+Figure 5.4 Confusion matrices for the best model under each representation
+Figure 5.4 shows the confusion matrices of the best-performing model for each representation. These matrices reveal the distribution of correct and incorrect predictions and support the interpretation of precision and recall values.
+Figure 5.5 Training time comparison
+Figure 5.5 compares training efficiency. On average, the fastest model was Logistic Regression with an average training time of 0.79 seconds. This result is important for practical systems where retraining speed and resource use are relevant constraints.
+Figure 5.6 Top positive and negative TF-IDF features for Logistic Regression
+Figure 5.6 provides interpretability by showing the most influential TF-IDF features learned by Logistic Regression. Positive terms are associated with favorable reviews, while negative terms are associated with dissatisfaction. This supports the explainability of the selected text-based classification approach.
+5.5 Discussion
+The results show that sparse lexical representations remain highly competitive for product review sentiment analysis. Bag-of-Words with Logistic Regression achieved the highest F1-score, while TF-IDF with Linear SVM achieved the strongest accuracy among the tested combinations. TF-IDF generally offers a strong balance because it reduces the influence of very common words and emphasizes terms with higher discriminative value. This behavior is well suited to sentiment analysis, where certain words and phrases strongly indicate polarity.
+The dense LSA embedding representation produced competitive but slightly lower performance than the best sparse configurations. This may be because dimensionality reduction compresses the feature space and can remove fine-grained lexical cues that are important for sentiment classification. However, LSA embeddings remain useful when a lower-dimensional representation is needed or when semantic generalization is more important than preserving exact terms.
+Random Forest showed high recall but lower precision and F1-score compared with the strongest linear models. This indicates that the model tends to classify many reviews as positive, which is influenced by the class imbalance in the dataset. Linear models are therefore more suitable for this task because they handle high-dimensional sparse text efficiently and produce strong predictive performance.
+5.6 Comparison with Previous Studies
+The findings are consistent with previous sentiment analysis studies showing that TF-IDF and linear classifiers are strong baselines for text classification. Although modern neural embeddings can capture richer semantic information, classical sparse representations remain effective when the dataset contains clear sentiment-bearing terms. The contribution of this project is the controlled comparison of multiple representations and models under the same preprocessing, sampling, and evaluation conditions.
+5.7 Chapter Summary
+This chapter presented the experimental results and discussed the performance differences between the tested approaches. The strongest observed combination was SVM (
+LinearSVC
+) with TF-IDF, achieving an F1-score of 95.73%. Overall, the results indicate that linear classifiers with sparse text representations are highly effective for product review sentiment analysis, while dense LSA features provide a useful semantic alternative with a lower-dimensional feature space.
+Chapter 6
+: Conclusion and Future Work
+6.1 Introduction
+This chapter summarizes the work completed in this project and highlights the main findings obtained from the comparative experimental study. It also presents the current limitations of the implemented system and proposes directions for future development during the master's thesis stage.
+6.2 Conclusion
+The project investigated product review sentiment analysis using traditional machine learning techniques and multiple text representation methods. The study followed a complete experimental pipeline that included dataset loading, text preprocessing, binary sentiment labeling, feature extraction, model training, and performance evaluation.
+The experiments compared Bag-of-Words, TF-IDF, and LSA-based embeddings with Logistic Regression, Linear Support Vector Machine, and Random Forest classifiers. The results showed that linear models were highly effective for this text classification task. In particular, the TF-IDF representation combined with Linear SVM achieved the highest accuracy and F1-score in the reported experiments, while TF-IDF with Logistic Regression achieved the strongest AUC-ROC and the fastest training time.
+These findings confirm that the choice of text representation has a direct impact on classification performance. Sparse textual representations such as BoW and TF-IDF remained strong baselines for product review sentiment analysis, especially when paired with linear classifiers.
+6.3 Main Contributions
+A complete machine learning pipeline for binary sentiment classification of product reviews was designed and implemented.
+Three text representation techniques were compared under the same experimental conditions.
+Three supervised learning models were evaluated using standard metrics including accuracy, precision, recall, F1-score, AUC-ROC, training time, and confusion matrices.
+The project provided a practical comparison that helps identify which model-representation combinations are most suitable for this dataset.
+6.4 Limitations
+The current work focuses on binary sentiment classification and excludes neutral reviews to reduce ambiguity.
+The experiments use a sampled subset of the dataset to reduce computational cost.
+The implemented models are traditional machine learning approaches and do not yet include deep learning or transformer-based language models.
+The study evaluates English product reviews only, so multilingual sentiment analysis is outside the current scope.
+6.5 Future Work
+Future work can extend this project in several directions to improve performance, generalization, and practical usefulness:
+Evaluate the full dataset and compare the results with the sampled experimental setting.
+Apply advanced deep learning models such as LSTM, CNN-based text classifiers, BERT, and transformer-based sentiment models.
+Extend the task to three-class sentiment classification by including neutral reviews.
+Perform hyperparameter optimization for all classifiers and representation techniques.
+Add explainability methods to show which words or phrases most influence each sentiment prediction.
+Develop a user-facing application or web interface that allows users to enter a product review and receive an automatic sentiment prediction.
+Investigate multilingual sentiment analysis to support Arabic and other languages.
+6.6 Final Summary
+Overall, the project achieved its main objective by implementing and comparing multiple machine learning approaches for sentiment analysis of product reviews. The experimental results demonstrated that careful feature representation and model selection can produce strong classification performance. The work provides a solid foundation for further research and development in the master's thesis phase.
+References
+*
+Pang, B., Lee, L., &amp; Vaithyanathan, S. (2002). Thumbs up? Sentiment classification using machine learning techniques. Proceedings of EMNLP. https://aclanthology.org/W02-1011/
+*
+Liu, B. (2012). Sentiment Analysis and Opinion Mining. Morgan &amp; Claypool Publishers. https://arxiv.org/abs/1305.6143
+*
+McAuley, J., &amp; Leskovec, J. (2013). From amateurs to connoisseurs: Modeling the evolution of user expertise through online reviews. WWW.
+*
+Amazon Fine Food Reviews Dataset. Kaggle. https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews
+*
+Pedregosa, F., Varoquaux
+, G., Gramfort
+, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer
+, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau
+, D., Brucher, M., Perrot, M., &amp; Duchesnay, E. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825-2830.
+*
+Manning, C. D., Raghavan, P., &amp; Schutze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
+*
+Joachims, T. (1998). Text categorization with Support Vector Machines: Learning with many relevant features. ECML.
+*
+Breiman
+, L. (2001). Random forests. Machine Learning, 45(1), 5-32.
+*
+Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., &amp; Harshman, R.(
+1990). Indexing by latent semantic analysis.

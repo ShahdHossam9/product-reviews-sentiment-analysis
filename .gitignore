@@ -1,0 +1,14 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+docx_temp/
+outputs/
+Reviews.csv
+temp.zip
+docx_content.txt
+*_backup_*.ipynb
+.env
+.DS_Store
+Thumbs.db

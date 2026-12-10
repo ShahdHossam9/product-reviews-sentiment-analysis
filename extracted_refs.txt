@@ -1,0 +1,25 @@
+References
+*
+Pang, B., Lee, L., &amp; Vaithyanathan, S. (2002). Thumbs up? Sentiment classification using machine learning techniques. Proceedings of EMNLP. https://aclanthology.org/W02-1011/
+*
+Liu, B. (2012). Sentiment Analysis and Opinion Mining. Morgan &amp; Claypool Publishers. https://arxiv.org/abs/1305.6143
+*
+McAuley, J., &amp; Leskovec, J. (2013). From amateurs to connoisseurs: Modeling the evolution of user expertise through online reviews. WWW.
+*
+Amazon Fine Food Reviews Dataset. Kaggle. https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews
+*
+Pedregosa, F., Varoquaux
+, G., Gramfort
+, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer
+, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau
+, D., Brucher, M., Perrot, M., &amp; Duchesnay, E. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825-2830.
+*
+Manning, C. D., Raghavan, P., &amp; Schutze, H. (2008). Introduction to Information Retrieval. Cambridge University Press.
+*
+Joachims, T. (1998). Text categorization with Support Vector Machines: Learning with many relevant features. ECML.
+*
+Breiman
+, L. (2001). Random forests. Machine Learning, 45(1), 5-32.
+*
+Deerwester, S., Dumais, S. T., Furnas, G. W., Landauer, T. K., &amp; Harshman, R.(
+1990). Indexing by latent semantic analysis.
